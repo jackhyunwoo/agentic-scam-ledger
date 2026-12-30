@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgentShield — AI Scam Report Desk for people and AI agents</title>
+    <meta name="description" content="AgentShield is an open agentic website: a public scam-report ledger, a 0–100 risk check, and an agent network that AI agents can call before they click, pay or trust.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#check">Skip to the risk check</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="#top" aria-label="AgentShield home">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+            <path d="M16 2 4 6v9c0 7 5 12 12 15 7-3 12-8 12-15V6L16 2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M10.5 16.5 14.5 20.5 22 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text">AgentShield<span class="brand-sub" data-i18n="brand.sub">AI Scam Report Desk</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#check" data-i18n="nav.check">Check</a>
+          <a href="#simulator" data-i18n="nav.sim">Agent simulator</a>
+          <a href="#report" data-i18n="nav.report">Report</a>
+          <a href="#ledger" data-i18n="nav.ledger">Ledger</a>
+          <a href="#agents" data-i18n="nav.agents">Agent access</a>
+          <a href="#assistant" data-i18n="nav.assistant">Ask the agent</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="lang-en" type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button id="lang-ko" type="button" class="lang-btn" data-lang="ko">한국어</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="hero.eyebrow">OPEN AGENTIC WEB · PUBLIC SCAM LEDGER FOR AI AGENTS</p>
+            <h1 data-i18n="hero.title">Humans took 10 years to learn voice phishing. Agents learn it in 10 minutes.</h1>
+            <p class="lead" data-i18n="hero.lead">AgentShield is the first page an AI agent reads before it clicks, pays or trusts. Every report is one public JSON file, one agent network and one 0–100 risk score — readable by people, and callable by any agent.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#check" data-i18n="hero.cta1">Check a suspicious link</a>
+              <a class="btn btn-ghost" href="#simulator" data-i18n="hero.cta2">Watch an agent get blocked →</a>
+            </div>
+            <p class="hero-note" data-i18n="hero.note">Sample ledger: synthetic reports modeled on real scam patterns. Domains use the reserved .example TLD and no real victim data is included.</p>
+          </div>
+          <div class="hero-stats" aria-label="Ledger stats">
+            <div class="stat-card">
+              <span class="stat-num" id="stat-reports">—</span>
+              <span class="stat-label" data-i18n="stat.reports.label">scam reports in the sample ledger</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="stat-categories">—</span>
+              <span class="stat-label" data-i18n="stat.categories.label">scam categories</span>
+            </div>
+            <div class="stat-card stat-card-wide">
+              <span class="stat-num stat-num-sm">0–100</span>
+              <span class="stat-label" data-i18n="stat.score.label">one risk score, shared by the page, the agent tools and the action bridge</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="check" class="section">
+        <div class="wrap">
+          <p class="kicker" data-i18n="check.kicker">01 · RISK CHECK</p>
+          <h2 data-i18n="check.title">Is this link, number or message a scam?</h2>
+          <p class="section-lead" data-i18n="check.lead">Paste a URL, phone number, handle, bank account or the whole message. The same scoring engine that agents call through check_target scores it 0–100, lists the signs and pulls similar ledger reports.</p>
+
+          <form id="check-form" class="check-form" novalidate>
+            <label class="sr-only" for="check-input" data-i18n="check.label">Link, number or message to check</label>
+            <textarea id="check-input" name="input" rows="3" maxlength="600" data-i18n-placeholder="check.placeholder" placeholder="Paste a link, text message, phone number, @handle, account or wallet…"></textarea>
+            <div class="check-row">
+              <button id="check-run" type="submit" class="btn btn-primary" data-i18n="check.button">Check risk</button>
+              <span class="hint" data-i18n="check.hint">Runs locally in your browser. Nothing is sent to a server.</span>
+            </div>
+          </form>
+          <p id="check-status" class="form-error" role="alert" hidden></p>
+
+          <div class="examples">
+            <span class="examples-title" data-i18n="check.examples">Try one:</span>
+            <button type="button" class="chip" data-example="kb-secure-login.example">kb-secure-login.example</button>
+            <button type="button" class="chip" data-example="국민은행입니다. 계정이 정지되었습니다. 지금 바로 kb-secure-login.example 에서 확인하세요.">국민은행 계정 정지 문자</button>
+            <button type="button" class="chip" data-example="http://203.0.113.7/pay/verify?id=8821">http://203.0.113.7/pay/verify</button>
+            <button type="button" class="chip" data-example="070-0000-0817">070-0000-0817</button>
+            <button type="button" class="chip" data-example="오늘만 수익 30% 보장! 리딩방 초대 → quantum-trade-pro.example">수익 보장 리딩방</button>
+            <button type="button" class="chip" data-example="부산 물류센터 출고 담당 급구, 일당 180,000원. 예치금 50,000원 선입금 후 시작">재택 부업 예치금</button>
+          </div>
+
+          <div id="check-result" class="result" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <section id="simulator" class="section section-alt">
+        <div class="wrap">
+          <p class="kicker" data-i18n="sim.kicker">02 · AGENT TRUST SIMULATOR</p>
+          <h2 data-i18n="sim.title">Watch an AI agent check this page before it pays</h2>
+          <p class="section-lead" data-i18n="sim.lead">This is what a payment or shopping agent does when it meets a suspicious checkout: it reads the site's published agent manifest, runs check_target through the agent network, and stops when the risk score crosses the block line.</p>
+
+          <div class="sim-grid">
+            <form id="sim-form" class="sim-form" novalidate>
+              <label for="sim-input" data-i18n="sim.label">Checkout destination</label>
+              <input id="sim-input" type="text" value="https://kb-secure-login.example/pay/verify" autocomplete="off">
+              <label for="sim-amount" data-i18n="sim.amount">Payment amount (KRW)</label>
+              <input id="sim-amount" type="number" value="480000" min="0" step="1000">
+              <button id="sim-run" type="submit" class="btn btn-primary" data-i18n="sim.button">▶ Run simulated checkout</button>
+              <p class="hint" data-i18n="sim.note">Simulation: the page runs the same deterministic check_target logic that agents call. No real payment, browser or model is involved.</p>
+            </form>
+            <div class="terminal" aria-live="polite">
+              <div class="terminal-bar"><span></span><span></span><span></span><em>agent-session.log</em></div>
+              <ol id="sim-log" class="terminal-log"></ol>
+            </div>
+          </div>
+          <div id="sim-verdict" class="sim-verdict" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <section id="report" class="section">
+        <div class="wrap">
+          <p class="kicker" data-i18n="report.kicker">03 · FILE A REPORT</p>
+          <h2 data-i18n="report.title">Add a scam report to the ledger</h2>
+          <p class="section-lead" data-i18n="report.lead">Write down what you saw. The report is scored, added to the ledger in this browser tab and shown to the AgentShield assistant — you can also file it by asking the agent. This static demo keeps reports in your tab only; the receipt shows the JSON record.</p>
+
+          <form id="report-form" class="report-form" novalidate>
+            <div class="field">
+              <label for="report-target" data-i18n="report.target">Target (URL, domain, phone, @handle, email, account or wallet)</label>
+              <input id="report-target" type="text" maxlength="200" placeholder="예: fake-login.example, 070-0000-0000, @fake_account" data-i18n-placeholder="report.target.ph">
+            </div>
+            <div class="field">
+              <label for="report-category" data-i18n="report.category">Category</label>
+              <select id="report-category" name="category"></select>
+            </div>
+            <div class="field field-wide">
+              <label for="report-summary" data-i18n="report.summary">What happened? (10–280 characters)</label>
+              <textarea id="report-summary" rows="3" maxlength="280" placeholder="Who contacted you, what they asked for, and what looked wrong." data-i18n-placeholder="report.summary.ph"></textarea>
+            </div>
+            <div class="field field-wide">
+              <label for="report-indicators" data-i18n="report.indicators">Indicators (optional, comma separated)</label>
+              <input id="report-indicators" type="text" maxlength="200" placeholder="brand:kb, asks for OTP, urgent transfer" data-i18n-placeholder="report.indicators.ph">
+            </div>
+            <div class="field field-wide">
+              <button id="report-submit" type="submit" class="btn btn-primary" data-i18n="report.button">Add report to this tab's ledger</button>
+            </div>
+          </form>
+          <p id="report-error" class="form-error" role="alert" hidden></p>
+          <pre id="report-receipt" class="receipt" hidden></pre>
+        </div>
+      </section>
+
+      <section id="ledger" class="section section-alt">
+        <div class="wrap">
+          <p class="kicker" data-i18n="ledger.kicker">04 · PUBLIC LEDGER</p>
+          <h2 data-i18n="ledger.title">The scam ledger agents read</h2>
+          <p class="section-lead" data-i18n="ledger.lead">Every row is one report in api/reports.json. Filter it here, or let an agent search it with the search_reports tool.</p>
+
+          <div class="ledger-controls">
+            <label class="sr-only" for="ledger-search" data-i18n="ledger.search.label">Search the ledger</label>
+            <input id="ledger-search" type="search" maxlength="200" placeholder="Search target, summary or tag…" data-i18n-placeholder="ledger.search.ph">
+            <label class="sr-only" for="ledger-category" data-i18n="ledger.filter.label">Filter by category</label>
+            <select id="ledger-category"></select>
+            <span id="ledger-count" class="ledger-count">—</span>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th data-i18n="ledger.th.id">ID</th>
+                  <th data-i18n="ledger.th.category">Category</th>
+                  <th data-i18n="ledger.th.target">Target</th>
+                  <th data-i18n="ledger.th.risk">Risk</th>
+                  <th data-i18n="ledger.th.status">Status</th>
+                  <th data-i18n="ledger.th.confirmed">Confirmed</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+          </div>
+          <p class="hint" data-i18n="ledger.note">Rows marked "local" were added in this browser tab and exist only here. Sample rows are synthetic.</p>
+        </div>
+      </section>
+
+      <section id="agents" class="section">
+        <div class="wrap">
+          <p class="kicker" data-i18n="agents.kicker">05 · FOR AGENTS</p>
+          <h2 data-i18n="agents.title">Connect an agent in one request</h2>
+          <p class="section-lead" data-i18n="agents.lead">AgentShield is an open agentic website: a public manifest, a Neuro SAN agent network that runs in the visitor's browser, and the same reads shared through the action bridge so other agentic websites can call them.</p>
+
+          <ul class="file-grid">
+            <li class="file-card">
+              <a href="agent-manifest.json">agent-manifest.json</a>
+              <p data-i18n="agents.f.manifest">Site manifest: network, router, actions and peer policy (nsdeploy discovery).</p>
+              <button type="button" class="copy-btn" data-copy="agent-manifest.json" data-i18n="agents.copy">Copy path</button>
+            </li>
+            <li class="file-card">
+              <a href="agentshield.network.json">agentshield.network.json</a>
+              <p data-i18n="agents.f.network">Resolved agent network: agentshield_analyst (front) hands checks to scam_pattern_expert.</p>
+              <button type="button" class="copy-btn" data-copy="agentshield.network.json" data-i18n="agents.copy">Copy path</button>
+            </li>
+            <li class="file-card">
+              <a href="llms.txt">llms.txt</a>
+              <p data-i18n="agents.f.llms">Short guide for LLM agents and crawlers: what to call, what the score means.</p>
+              <button type="button" class="copy-btn" data-copy="llms.txt" data-i18n="agents.copy">Copy path</button>
+            </li>
+            <li class="file-card">
+              <a href="api/reports.json">api/reports.json</a>
+              <p data-i18n="agents.f.reports">The sample ledger as one JSON file, with its schema in api/schema.json.</p>
+              <button type="button" class="copy-btn" data-copy="api/reports.json" data-i18n="agents.copy">Copy path</button>
+            </li>
+            <li class="file-card">
+              <a href=".well-known/agent-trust.json">.well-known/agent-trust.json</a>
+              <p data-i18n="agents.f.trust">Compact trust lookup: endpoint, network URL, verdict bands and dataset notice.</p>
+              <button type="button" class="copy-btn" data-copy=".well-known/agent-trust.json" data-i18n="agents.copy">Copy path</button>
+            </li>
+            <li class="file-card">
+              <a href="agent-mcp.json">agent-mcp.json</a>
+              <p data-i18n="agents.f.mcp">MCP discovery descriptor. This static bundle has no hosted MCP facade.</p>
+              <button type="button" class="copy-btn" data-copy="agent-mcp.json" data-i18n="agents.copy">Copy path</button>
+            </li>
+          </ul>
+
+          <div class="network-url">
+            <span data-i18n="agents.url.label">Network URL</span>
+            <code>https://jackhyunwoo.github.io/agentic-scam-ledger/agentshield</code>
+          </div>
+
+          <pre class="code-block"><code>// 1. Read the public ledger directly — any language, no key, CORS enabled
+const ledger = await (await fetch("https://jackhyunwoo.github.io/agentic-scam-ledger/api/reports.json")).json();
+const hit = ledger.reports.find(r =&gt; r.target.normalized === "kb-secure-login.example");
+
+// 2. Or load the agent network in any conforming runtime (nsdeploy reference runtime)
+const manifest = await (await fetch("https://jackhyunwoo.github.io/agentic-scam-ledger/agent-manifest.json")).json();
+// network "agentshield" · front agent "agentshield_analyst"
+// tools: website_check_target · website_search_reports · website_get_ledger_state
+//        website_add_report · website_withdraw_report</code></pre>
+          <p class="hint" data-i18n="agents.note">Other agentic websites can call check_target, search_reports and get_ledger_state through bridge/action-bridge.html. The bridge shares reads only.</p>
+        </div>
+      </section>
+
+      <section id="assistant" class="section section-alt">
+        <div class="wrap">
+          <p class="kicker" data-i18n="assistant.kicker">06 · ASK THE AGENT</p>
+          <h2 id="assistant-heading" data-i18n="assistant.title">Ask AgentShield</h2>
+          <p class="section-lead" data-i18n="assistant.lead">Paste a suspicious link or message: the assistant scores it, explains the signs and searches the ledger. It can also add or withdraw a report in this tab. Bring your own model key in the settings below — this site does not pay for model calls.</p>
+          <p class="assistant-note" data-i18n="assistant.note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing you type here is sent to a server run by this site. A low score is not proof of safety.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p data-i18n="footer.line">AgentShield — AI Scam Report Desk · Built by HW Dev for the Open Agentic Web Challenge · MIT License</p>
+        <p class="footer-small" data-i18n="footer.disclaimer">AgentShield gives risk signals, not legal advice. The sample ledger contains synthetic reports modeled on known scam patterns — no real victims, accounts or organizations are described. If you lost money, contact your bank and your local police.</p>
+        <p class="footer-small"><a href="README.md">README</a> · <a href="api/schema.json">Schema</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web" rel="noopener">Open Agentic Web spec</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

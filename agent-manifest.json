@@ -1,0 +1,85 @@
+{
+  "brand": "AgentShield — AI Scam Report Desk",
+  "networks": [
+    {
+      "name": "agentshield",
+      "front_man": "agentshield_analyst",
+      "hocon": "./agentshield.network.json",
+      "description": "Check a suspicious link, phone number or message for scam risk, search the public scam ledger, and file or withdraw a report in your browser tab.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "scam-ledger",
+        "security",
+        "trust"
+      ],
+      "sample_queries": [
+        "Is kb-secure-login.example a scam?",
+        "Score this text: 국민은행입니다. 계정이 정지되었습니다. 지금 바로 kb-secure-login.example 에서 확인하세요.",
+        "Show me investment scam reports in the ledger.",
+        "File a report: 070-0000-9999 sent a text saying my account is suspended and asked for a verification code. Category voice_phishing. Summary: Caller pretended to be the bank and demanded a verification code.",
+        "What is report AS-2026-0008 about?",
+        "Can you call my bank and freeze the transfer for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; this network calls no partner sites. Its public reads (check_target, search_reports, get_ledger_state) are shared with other agent sites through the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentshield",
+    "front_man": "agentshield_analyst",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentshield",
+        "front_man": "agentshield_analyst",
+        "aliases": [
+          "agentshield",
+          "agentshield_analyst"
+        ],
+        "url": "agentshield"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_ledger_state",
+      "check_target",
+      "search_reports",
+      "add_report",
+      "withdraw_report"
+    ]
+  }
+}

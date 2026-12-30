@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jackhyunwoo.github.io/agentic-scam-ledger/api/schema.json",
+  "title": "AgentShield Scam Ledger",
+  "description": "A public list of scam reports that people and AI agents can read before they click, pay or trust a link, phone number, handle or account.",
+  "type": "object",
+  "required": ["schema_version", "dataset", "categories", "reports"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "dataset": {
+      "type": "object",
+      "required": ["name", "synthetic", "notice", "updated_at", "license"],
+      "properties": {
+        "name": { "type": "string" },
+        "synthetic": { "type": "boolean", "description": "True when the reports are sample data, not real victim records." },
+        "notice": { "type": "string" },
+        "updated_at": { "type": "string", "format": "date" },
+        "maintainer": { "type": "string" },
+        "license": { "type": "string" },
+        "schema_url": { "type": "string" }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["phishing_site", "smishing", "voice_phishing", "fake_payment", "investment_scam", "job_scam", "romance_scam", "impersonation"]
+      }
+    },
+    "reports": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "required": ["id", "reported_at", "category", "status", "severity", "target", "summary"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^(AS-[0-9]{4}-[0-9]{4}|LOCAL-[0-9]{4})$" },
+          "reported_at": { "type": "string", "format": "date" },
+          "category": { "type": "string" },
+          "status": { "type": "string", "enum": ["confirmed", "probable", "disputed"] },
+          "severity": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "target": {
+            "type": "object",
+            "required": ["type", "value", "normalized"],
+            "properties": {
+              "type": { "type": "string", "enum": ["domain", "phone", "handle", "email", "account", "wallet"] },
+              "value": { "type": "string", "description": "The target as a person would write it." },
+              "normalized": { "type": "string", "description": "Lowercase host, handle or email; digits only for phones and accounts." }
+            }
+          },
+          "summary": { "type": "string", "maxLength": 400 },
+          "indicators": { "type": "array", "items": { "type": "string" }, "maxItems": 12 },
+          "reporter": {
+            "type": "object",
+            "properties": {
+              "kind": { "type": "string", "enum": ["agent", "human"] },
+              "name": { "type": "string" }
+            }
+          },
+          "confirmations": { "type": "integer", "minimum": 0 },
+          "disputes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

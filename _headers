@@ -1,0 +1,24 @@
+# Netlify / Cloudflare-compatible static hosts. GitHub Pages sends
+# Access-Control-Allow-Origin: * on all files by default, so it needs no copy of this file.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/agentshield.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/.well-known/agent-trust.json
+  Access-Control-Allow-Origin: *
+/api/reports.json
+  Access-Control-Allow-Origin: *
+/api/schema.json
+  Access-Control-Allow-Origin: *
+/llms.txt
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

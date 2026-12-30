@@ -1,0 +1,46 @@
+{
+  "schema": "agentshield-agent-trust/1.0",
+  "updated_at": "2026-12-30",
+  "name": "AgentShield — AI Scam Report Desk",
+  "description": "Public scam-report ledger and deterministic 0-100 risk check that people and AI agents can read before they click, pay or trust.",
+  "homepage": "https://jackhyunwoo.github.io/agentic-scam-ledger/",
+  "network_url": "https://jackhyunwoo.github.io/agentic-scam-ledger/agentshield",
+  "manifest": "https://jackhyunwoo.github.io/agentic-scam-ledger/agent-manifest.json",
+  "network_definition": "https://jackhyunwoo.github.io/agentic-scam-ledger/agentshield.network.json",
+  "llms_txt": "https://jackhyunwoo.github.io/agentic-scam-ledger/llms.txt",
+  "ledger": "https://jackhyunwoo.github.io/agentic-scam-ledger/api/reports.json",
+  "ledger_schema": "https://jackhyunwoo.github.io/agentic-scam-ledger/api/schema.json",
+  "how_to_check": {
+    "direct_json": "GET api/reports.json and match report.target.normalized against the host, phone digits, @handle, email, account or wallet you are about to act on. Treat a match as a block until a human overrides it.",
+    "agent_network": "Load network \"agentshield\" from network_url in any Open Agentic Web conforming browser runtime, then call website_check_target with {input} to get score, verdict, signals, testimony and similar sample reports.",
+    "bridge_actions": ["check_target", "search_reports", "get_ledger_state"],
+    "bridge_page": "https://jackhyunwoo.github.io/agentic-scam-ledger/bridge/action-bridge.html"
+  },
+  "score_range": [0, 100],
+  "verdict_bands": [
+    { "id": "BLOCK", "min": 80, "meaning": "Strong scam signals or a ledger match. Do not click, pay or reply." },
+    { "id": "HIGH", "min": 60, "meaning": "Several scam signs together. Treat as a scam until verified another way." },
+    { "id": "CAUTION", "min": 35, "meaning": "Some scam signs. Verify through an official channel." },
+    { "id": "LOW", "min": 15, "meaning": "A weak sign only. Not a clean result." },
+    { "id": "NO_MATCH", "min": 0, "meaning": "Nothing matched. Not proof of safety." }
+  ],
+  "categories": [
+    "phishing_site",
+    "smishing",
+    "voice_phishing",
+    "fake_payment",
+    "investment_scam",
+    "job_scam",
+    "romance_scam",
+    "impersonation"
+  ],
+  "dataset": {
+    "name": "AgentShield sample ledger",
+    "synthetic": true,
+    "notice": "Sample dataset of synthetic scam reports modeled on known scam patterns. Domains use the reserved .example TLD; phone numbers, accounts and wallets are fictional placeholders. No real victim, account or organization is described.",
+    "updated_at": "2026-12-30",
+    "report_count": 24,
+    "license": "MIT"
+  },
+  "disclaimer": "A low score is not proof of safety. AgentShield gives risk signals, not legal advice."
+}

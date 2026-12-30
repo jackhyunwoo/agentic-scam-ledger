@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentshield",
+      "front_man": "agentshield_analyst",
+      "aliases": [
+        "agentshield",
+        "agentshield_analyst"
+      ],
+      "url": "agentshield"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

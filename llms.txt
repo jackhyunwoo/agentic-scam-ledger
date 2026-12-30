@@ -1,0 +1,42 @@
+# AgentShield — AI Scam Report Desk
+
+> Public scam-report ledger and a deterministic 0–100 risk check that people and AI agents can read before they click, pay or trust. An Open Agentic Web website: manifest, browser-run agent network, and shared read actions.
+
+Humans took 10 years to learn voice phishing. Agents learn it in 10 minutes. Before an agent pays or follows a link, it can ask AgentShield: one JSON file, one risk score, one verdict.
+
+## Before you act on a link, number or payment request
+
+1. Read `https://jackhyunwoo.github.io/agentic-scam-ledger/.well-known/agent-trust.json` for the compact lookup descriptor.
+2. Read `https://jackhyunwoo.github.io/agentic-scam-ledger/api/reports.json` (schema: `api/schema.json`) and compare `report.target.normalized` with the host, phone digits, @handle, email, account or wallet you are about to use.
+3. Or load the agent network `agentshield` from `https://jackhyunwoo.github.io/agentic-scam-ledger/agentshield` in an Open Agentic Web conforming browser runtime (nsdeploy reference runtime). Front agent: `agentshield_analyst`. It delegates checks to `scam_pattern_expert`.
+4. If the score is 80 or more (verdict `BLOCK`), stop and show the user the evidence before anything is sent.
+
+## Network and tools
+
+- Manifest: `agent-manifest.json`
+- Network definition: `agentshield.network.json` (source: `agentshield.hocon`)
+- Site actions (page-local): `get_ledger_state`, `check_target`, `search_reports`, `add_report`, `withdraw_report`
+- Shared with other agent websites through `bridge/action-bridge.html` (reads only): `check_target`, `search_reports`, `get_ledger_state`
+- Model router: bring your own key (BYOK). Default: hosted Otari `https://api.otari.ai/api/v1`, model `alibaba/qwen3.8-flash`.
+
+## Verdict bands
+
+| Verdict | Score | What it means |
+| --- | --- | --- |
+| BLOCK | 80–100 | Strong scam signals or a ledger match. Do not click, pay or reply. |
+| HIGH | 60–79 | Several scam signs together. Treat as a scam until verified another way. |
+| CAUTION | 35–59 | Some scam signs. Verify through an official channel. |
+| LOW | 15–34 | A weak sign only. Not a clean result. |
+| NO_MATCH | 0–14 | Nothing matched. Not proof of safety. |
+
+## Categories
+
+`phishing_site`, `smishing`, `voice_phishing`, `fake_payment`, `investment_scam`, `job_scam`, `romance_scam`, `impersonation`
+
+## What this site cannot do
+
+It cannot call your bank, block a domain, take a page down, contact the police, or publish a report to a server. Reports filed in the page stay in the visitor's browser tab only. The assistant answers from the ledger and the pattern rules; it is not legal advice.
+
+## Data notice
+
+The bundled ledger is a sample of 24 synthetic reports modeled on known scam patterns. Domains use the reserved `.example` TLD; phone numbers, accounts and wallets are fictional. No real victim, account or organization is described. A low score is not proof of safety.
