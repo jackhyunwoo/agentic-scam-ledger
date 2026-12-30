@@ -1,7 +1,10 @@
 # Devpost submission — Open Agentic Web Challenge
 
-Everything below is ready to paste into the Devpost submission form.
-**Do not press Submit until the two-minute demo video is uploaded** (the brief requires the entrant's own voice; see `docs/DEMO-SCRIPT.md`).
+**SUBMITTED 2026-12-30 14:35 KST** — https://devpost.com/software/agentshield-ai-scam-report-desk (submission 1371981, 5/5 steps, banner "Project submitted!"; screenshot `docs/devpost_submitted.png`).
+Video demo: https://youtu.be/fnpVXRrniA0 (public YouTube, 1:45.05, 1920×1080, own voice, −16 LUFS; uploaded 14:29 KST — `docs/youtube_published.png`).
+
+Everything below is what was pasted into the Devpost submission form (editable until the deadline, January 11, 2027 16:00 UTC).
+
 
 ## Form fields at a glance
 
@@ -12,7 +15,7 @@ Everything below is ready to paste into the Devpost submission form.
 | Website URL (public open agentic website) | `https://jackhyunwoo.github.io/agentic-scam-ledger/` |
 | Network URL | `https://jackhyunwoo.github.io/agentic-scam-ledger/agentshield` |
 | GitHub repository (public, MIT) | `https://github.com/jackhyunwoo/agentic-scam-ledger` |
-| Video demo (YouTube, public, < 2 min, own voice) | `[YouTube URL after recording — see docs/DEMO-SCRIPT.md]` |
+| Video demo (YouTube, public, < 2 min, own voice) | `https://youtu.be/fnpVXRrniA0` (1:45.05, 1920×1080, 30fps, −16 LUFS; uploaded public 2026-12-30 KST on @hwd961) |
 | Screenshots | `qa_home.png` (risk check), `qa_demo.png` (agent trust simulator), `qa_report.png`, `qa_ko.png`, `qa_agents.png`, `qa_assistant.png` |
 | Built with | JavaScript, HTML, CSS (ES modules, no framework), JSON Schema, HOCON (Neuro SAN), Open Agentic Web MVP spec, nsdeploy browser runtime (agentify-website skill), MCP discovery descriptor, GitHub Pages |
 | Languages | English (default), Korean (toggle) |
@@ -98,5 +101,5 @@ AgentShield asks a simple question: what if there were a public page an agent re
 - **Runtime:** `https://jackhyunwoo.github.io/agentic-scam-ledger/runtime/index.js` (booted by `site.js` in the page)
 - **LLM configuration interface:** **⚙ AI model settings** on the page
 - **GitHub:** `https://github.com/jackhyunwoo/agentic-scam-ledger`
-- **Video:** `[YouTube URL — record from docs/DEMO-SCRIPT.md]`
+- **Video:** `https://youtu.be/fnpVXRrniA0` (public YouTube; 105.05 s, 1920×1080, own-voice narration, −16 LUFS)
 - **Screenshots:** `qa_home.png`, `qa_demo.png`, `qa_report.png`, `qa_ko.png`, `qa_agents.png`, `qa_assistant.png`
